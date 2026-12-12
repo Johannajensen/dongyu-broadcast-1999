@@ -2,6 +2,8 @@
 
 一款采用 **世界观拟态官网（Diegetic Official Website）** 定位的交互式网页体验。页面完全伪装成 1999 年地方无线电监测与民防广播局的官方网站，不打破第四面墙，将红头文件、局长信箱、工程级 CRT 信号监看台、VHS 档案库、居民自检表与内部 OA 解谜串成一条完整玩法链路。
 
+- 在线预览（GitHub Pages）：https://johannajensen.github.io/dongyu-broadcast-1999/
+
 ## 核心特点
 
 - **1999 地方局官网与 56K 拨号终端（[DialupGate.tsx](src/components/DialupGate.tsx)）**：
