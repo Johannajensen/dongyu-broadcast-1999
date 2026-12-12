@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --color-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  body {
+    background-color: #0d1013;
+    color: #d8dee6;
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+
+  .font-serif-doc {
+    font-family: "SimSun", "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", "Consolas", "Courier New", ui-monospace, monospace;
+  }
+}
+
+/* Brushed dark gunmetal industrial rack chassis */
+.rack-chassis {
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px),
+    linear-gradient(180deg, #21272c 0%, #171b1f 55%, #111518 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.8),
+    0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.rack-module {
+  background: linear-gradient(180deg, #1b2025 0%, #14181c 100%);
+  border: 1px solid #2c343c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75);
+}
+
+.rack-recessed {
+  background: #0b0e11;
+  border: 1px solid #262d35;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hardware-btn {
+  background: linear-gradient(180deg, #2b3239 0%, #1d2227 100%);
+  border: 1px solid #3c4650;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 3px rgba(0, 0, 0, 0.65);
+}
+
+.hardware-btn:hover {
+  background: linear-gradient(180deg, #343d46 0%, #23292f 100%);
+}
+
+.hardware-btn:active {
+  background: linear-gradient(180deg, #171b1f 0%, #22282e 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+  transform: translateY(1px);
+}
+
+.hardware-btn-active {
+  background: linear-gradient(180deg, #353f49 0%, #252c33 100%);
+  border: 1px solid #607080;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 8px rgba(56, 189, 248, 0.15);
+}
+
+.vfd-screen {
+  background: radial-gradient(ellipse at center, #181007 0%, #090603 100%);
+  border: 1px solid #3d2e1b;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.95);
+  color: #f6a63b;
+  text-shadow: 0 0 8px rgba(246, 166, 59, 0.55);
+}
+
+/* Marquee ticker animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* CRT Tube Clip & Optical Layers */
+.crt-tube-clip {
+  clip-path: url(#dy-tube-clip);
+}
+
+.crt-glass-reflection {
+  background:
+    radial-gradient(ellipse 52% 32% at 26% 15%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(ellipse at center, transparent 56%, rgba(0, 0, 0, 0.78));
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.3) 0px,
+      rgba(0, 0, 0, 0.3) 1px,
+      transparent 1px,
+      transparent 3px);
+}
+
+@keyframes crtPowerOn {
+  0% {
+    transform: scale(1, 0.004);
+    filter: brightness(24);
+  }
+
+  40% {
+    transform: scale(1, 0.015);
+    filter: brightness(10);
+  }
+
+  80% {
+    transform: scale(1, 1.03);
+    filter: brightness(1.6);
+  }
+
+  100% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+  }
+}
+
+.animate-crt-on {
+  animation: crtPowerOn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes grainShift {
+  to {
+    background-position: 440px 320px;
+  }
+}
+
+.vhs-grain {
+  background: var(--noise) 0 0 / 200px;
+  mix-blend-mode: hard-light;
+  animation: grainShift 0.42s steps(6) infinite;
+}
+
+.vhs-chroma {
+  background: var(--color-noise) 0 0 / 540px 180px;
+  mix-blend-mode: hard-light;
+  animation: grainShift 0.35s steps(5) infinite reverse;
+}
+
+/* Heavy bottom VHS head-switching snow band matching reference image */
+.vhs-head-noise {
+  background:
+    linear-gradient(to top, rgba(255, 255, 255, 0.45) 0%, rgba(160, 160, 160, 0.25) 45%, transparent 100%),
+    var(--noise) 0 0 / 68px;
+  mix-blend-mode: screen;
+  animation: grainShift 0.14s steps(3) infinite;
+}
+
+@keyframes trackingRoll {
+
+  0%,
+  78% {
+    transform: translateY(360px);
+    opacity: 0;
+  }
+
+  82%,
+  95% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+
+.vhs-tracking-bar {
+  background:
+    linear-gradient(transparent, rgba(255, 255, 255, 0.72) 38%, rgba(255, 64, 180, 0.45) 58%, transparent),
+    var(--noise) 0 0 / 64px;
+  mix-blend-mode: screen;
+  animation: trackingRoll 6.5s linear infinite;
+}
+
+@keyframes alertFlash {
+
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.18) saturate(1.25);
+  }
+}
+
+.animate-alert-flash {
+  animation: alertFlash 0.45s ease-in-out infinite alternate;
+}
+
+.vcr-osd {
+  font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+  color: #38ff7a;
+  text-shadow: 0 0 8px rgba(56, 255, 122, 0.75), 1.5px 1.5px 0 #000;
+  letter-spacing: 0.06em;
+}
+
+@keyframes crtVerticalRoll {
+  0% {
+    transform: translateY(-28%) scaleY(1.06);
+    filter: brightness(0.35) contrast(1.9);
+  }
+  28% {
+    transform: translateY(34%) scaleY(0.96);
+    filter: brightness(1.45) contrast(1.8);
+  }
+  58% {
+    transform: translateY(-11%) scaleY(1.02);
+    filter: brightness(0.85) contrast(1.4);
+  }
+  82% {
+    transform: translateY(4%);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: translateY(0%);
+    filter: brightness(1);
+  }
+}
+
+.animate-crt-vroll {
+  animation: crtVerticalRoll 0.56s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
