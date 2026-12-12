@@ -4,6 +4,16 @@
 
 - 在线预览（GitHub Pages）：https://johannajensen.github.io/dongyu-broadcast-1999/
 
+## 实机画面预览
+
+| 56K 拨号接入终端（`DYNET-07`） | 地方局政务拟态首页（初期常态） |
+| :---: | :---: |
+| ![56K 拨号接入终端](docs/screenshots/01-dialup-gate.jpg) | ![地方局政务拟态首页](docs/screenshots/02-home-portal.jpg) |
+| **`CAM-01` 后山入口雾夜探照灯闭路** | **`CAM-02` 7 号塔基相位补偿状态** |
+| ![CAM-01 后山入口雾夜闭路](docs/screenshots/03-cam01-spotlight.jpg) | ![CAM-02 7号塔基相位补偿](docs/screenshots/04-cam02-tower.jpg) |
+| **`SIG-00` VHF 射频示波器（`134.40 MHz`）** | **公开磁带案卷库 · 台式 VCR（`CH-04`）** |
+| ![SIG-00 示波器锁定载波](docs/screenshots/05-sig00-spectrum.jpg) | ![案卷库 CH-04 VCR 复放](docs/screenshots/06-archive-vcr-ch04.jpg) |
+
 ## 核心特点
 
 - **1999 地方局官网与 56K 拨号终端（[DialupGate.tsx](src/components/DialupGate.tsx)）**：
